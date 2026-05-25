@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <p>Recruitment analytics</p>
+    <h2>Operational Reports</h2>
+</section>
+
+<section class="report-grid">
+    <div class="panel">
+        <h3>Candidate Funnel</h3>
+        {% for row in candidate_status %}
+        <div class="report-row">
+            <span>{{ row.status }}</span>
+            <strong>{{ row.count }}</strong>
+        </div>
+        {% else %}
+        <p>No candidate data available.</p>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <h3>Offer Pipeline</h3>
+        {% for row in offer_status %}
+        <div class="report-row">
+            <span>{{ row.offer_status }}</span>
+            <strong>{{ row.count }}</strong>
+        </div>
+        {% else %}
+        <p>No offer data available.</p>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <h3>Interview Outcomes</h3>
+        {% for row in interview_status %}
+        <div class="report-row">
+            <span>{{ row.result }}</span>
+            <strong>{{ row.count }}</strong>
+        </div>
+        {% else %}
+        <p>No interview data available.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="table-panel">
+    <div class="section-title">
+        <h3>Document Pending Check</h3>
+        <span>Onboarding compliance view</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Aadhaar</th>
+                <th>PAN</th>
+                <th>Resume</th>
+                <th>Certificates</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in document_rows %}
+            <tr>
+                <td>{{ row.employee_name }}</td>
+                <td>{{ row.aadhaar_submitted }}</td>
+                <td>{{ row.pan_submitted }}</td>
+                <td>{{ row.resume_submitted }}</td>
+                <td>{{ row.certificates_submitted }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="empty">No employee documents available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

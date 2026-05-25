@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <p>Recruitment command center</p>
+    <h2>Talent pipeline overview</h2>
+    <div class="live-status">
+        <span class="live-dot"></span>
+        <span>Live operational dashboard</span>
+        <strong id="clock">--:--:--</strong>
+    </div>
+</section>
+
+<section class="hero-panel">
+    <div>
+        <p>HR workflow system</p>
+        <h3>Manage hiring, interviews, offers, and onboarding documents from one secure workspace.</h3>
+    </div>
+    <a class="button-link secondary" href="{{ url_for('export_candidates') }}">Export Pipeline</a>
+</section>
+
+<section class="cards">
+    <div class="card accent-blue">
+        <span>Total Candidates</span>
+        <strong id="total_candidates">{{ total_candidates }}</strong>
+    </div>
+    <div class="card accent-violet">
+        <span>Shortlisted</span>
+        <strong id="shortlisted">{{ shortlisted }}</strong>
+    </div>
+    <div class="card accent-green">
+        <span>Selected</span>
+        <strong id="selected">{{ selected }}</strong>
+    </div>
+    <div class="card accent-amber">
+        <span>Offers Active</span>
+        <strong id="offered">{{ offered }}</strong>
+    </div>
+    <div class="card accent-slate">
+        <span>Interviews</span>
+        <strong id="scheduled_interviews">{{ scheduled_interviews }}</strong>
+    </div>
+    <div class="card accent-red">
+        <span>Pending Documents</span>
+        <strong id="pending_documents">{{ pending_documents }}</strong>
+    </div>
+</section>
+
+<section class="insight-grid">
+    <div class="panel">
+        <h3>Recruitment Health</h3>
+        <div class="metric-line">
+            <span>Selection conversion</span>
+            <strong id="conversion_rate">{{ conversion_rate }}%</strong>
+        </div>
+        <div class="progress-track">
+            <div id="conversion_bar" class="progress-fill green" style="width: {{ conversion_rate }}%"></div>
+        </div>
+    </div>
+    <div class="panel">
+        <h3>Onboarding Readiness</h3>
+        <div class="metric-line">
+            <span>Document completion</span>
+            <strong id="document_completion">{{ document_completion }}%</strong>
+        </div>
+        <div class="progress-track">
+            <div id="document_bar" class="progress-fill blue" style="width: {{ document_completion }}%"></div>
+        </div>
+    </div>
+    <div class="panel">
+        <h3>Recruiter Value</h3>
+        <p>
+            This system demonstrates secure access, resume handling, candidate lifecycle tracking,
+            interview feedback, offer status, and HR analytics in one practical application.
+        </p>
+    </div>
+</section>
+
+<script>
+    function updateClock() {
+        document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+    }
+
+    async function refreshStats() {
+        const response = await fetch("{{ url_for('dashboard_stats') }}");
+        const data = await response.json();
+        Object.entries(data).forEach(([key, value]) => {
+            const element = document.getElementById(key);
+            if (element) {
+                element.textContent = key.includes("rate") || key.includes("completion") ? `${value}%` : value;
+            }
+        });
+        document.getElementById("conversion_bar").style.width = `${data.conversion_rate}%`;
+        document.getElementById("document_bar").style.width = `${data.document_completion}%`;
+    }
+
+    updateClock();
+    refreshStats();
+    setInterval(updateClock, 1000);
+    setInterval(refreshStats, 5000);
+</script>
+{% endblock %}

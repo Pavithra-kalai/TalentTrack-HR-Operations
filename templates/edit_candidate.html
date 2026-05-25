@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <p>Candidate profile</p>
+    <h2>Edit Candidate</h2>
+</section>
+
+<form class="form-panel" method="POST" enctype="multipart/form-data">
+    <div class="form-heading">
+        <h3>{{ candidate.name }}</h3>
+        <p>Update candidate profile, resume, screening status, offer status, and HR notes.</p>
+    </div>
+
+    <div class="grid-two">
+        <div>
+            <label>Name</label>
+            <input type="text" name="name" value="{{ candidate.name }}" required>
+        </div>
+        <div>
+            <label>Email</label>
+            <input type="email" name="email" value="{{ candidate.email }}" required>
+        </div>
+        <div>
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ candidate.phone }}" required>
+        </div>
+        <div>
+            <label>Qualification</label>
+            <input type="text" name="qualification" value="{{ candidate.qualification }}" required>
+        </div>
+        <div>
+            <label>Applied Role</label>
+            <input type="text" name="applied_role" value="{{ candidate.applied_role }}" required>
+        </div>
+        <div>
+            <label>Replace Resume</label>
+            <input type="file" name="resume" accept=".pdf,.doc,.docx">
+        </div>
+        <div>
+            <label>Screening Status</label>
+            <select name="status">
+                {% for status in ["Pending", "Shortlisted", "Rejected", "Selected", "On Hold"] %}
+                <option {% if candidate.status == status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Offer Status</label>
+            <select name="offer_status">
+                {% for status in ["Not Offered", "Offered", "Offer Accepted", "Offer Rejected", "Joined"] %}
+                <option {% if candidate.offer_status == status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <label>Skills</label>
+    <textarea name="skills" rows="3" required>{{ candidate.skills }}</textarea>
+
+    <label>HR Notes</label>
+    <textarea name="notes" rows="3">{{ candidate.notes or "" }}</textarea>
+
+    <button type="submit">Update Candidate</button>
+</form>
+{% endblock %}

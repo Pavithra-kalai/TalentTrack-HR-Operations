@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <p>Resume screening and pipeline control</p>
+    <h2>Talent Pipeline</h2>
+</section>
+
+<form class="toolbar" method="GET">
+    <input type="text" name="search" placeholder="Search by name, role, skill, phone" value="{{ search }}">
+    <select name="status">
+        <option value="">All Screening Status</option>
+        {% for status in ["Pending", "Shortlisted", "Rejected", "Selected", "On Hold"] %}
+        <option value="{{ status }}" {% if selected_status == status %}selected{% endif %}>{{ status }}</option>
+        {% endfor %}
+    </select>
+    <select name="offer_status">
+        <option value="">All Offer Status</option>
+        {% for status in ["Not Offered", "Offered", "Offer Accepted", "Offer Rejected", "Joined"] %}
+        <option value="{{ status }}" {% if selected_offer_status == status %}selected{% endif %}>{{ status }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+    <a class="button-link" href="{{ url_for('candidates') }}">Clear</a>
+    <a class="button-link secondary" href="{{ url_for('export_candidates') }}">Export CSV</a>
+</form>
+
+<section class="table-panel">
+    <div class="section-title">
+        <h3>Candidate Records</h3>
+        <span>{{ candidates|length }} visible records</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Candidate</th>
+                <th>Contact</th>
+                <th>Skills</th>
+                <th>Role</th>
+                <th>Resume</th>
+                <th>Status</th>
+                <th>Offer</th>
+                <th>Quick Update</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for candidate in candidates %}
+            <tr>
+                <td>
+                    <strong>{{ candidate.name }}</strong><br>
+                    <span class="muted">{{ candidate.qualification }}</span>
+                </td>
+                <td>
+                    {{ candidate.email }}<br>
+                    <span class="muted">{{ candidate.phone }}</span>
+                </td>
+                <td>{{ candidate.skills }}</td>
+                <td>{{ candidate.applied_role }}</td>
+                <td>
+                    {% if candidate.resume_filename %}
+                    <a href="{{ url_for('uploaded_resume', filename=candidate.resume_filename) }}" target="_blank">View</a>
+                    {% else %}
+                    <span class="muted">Not uploaded</span>
+                    {% endif %}
+                </td>
+                <td><span class="badge">{{ candidate.status }}</span></td>
+                <td><span class="badge soft">{{ candidate.offer_status }}</span></td>
+                <td>
+                    <form class="stack-form" method="POST" action="{{ url_for('update_candidate_status', candidate_id=candidate.id) }}">
+                        <select name="status">
+                            {% for status in ["Pending", "Shortlisted", "Rejected", "Selected", "On Hold"] %}
+                            <option {% if candidate.status == status %}selected{% endif %}>{{ status }}</option>
+                            {% endfor %}
+                        </select>
+                        <select name="offer_status">
+                            {% for status in ["Not Offered", "Offered", "Offer Accepted", "Offer Rejected", "Joined"] %}
+                            <option {% if candidate.offer_status == status %}selected{% endif %}>{{ status }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>
+                    <div class="action-row">
+                        <a class="button-link" href="{{ url_for('edit_candidate', candidate_id=candidate.id) }}">Edit</a>
+                        <form method="POST" action="{{ url_for('delete_candidate', candidate_id=candidate.id) }}">
+                            <button class="danger" type="submit" onclick="return confirm('Delete this candidate?')">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9" class="empty">No candidates added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

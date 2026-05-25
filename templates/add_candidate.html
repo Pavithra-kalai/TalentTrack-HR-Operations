@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <p>Candidate intake</p>
+    <h2>Add New Candidate</h2>
+</section>
+
+<form class="form-panel" method="POST" enctype="multipart/form-data">
+    <div class="form-heading">
+        <h3>Profile Information</h3>
+        <p>Capture candidate details for screening, interview planning, offer tracking, and reporting.</p>
+    </div>
+
+    <div class="grid-two">
+        <div>
+            <label>Name</label>
+            <input type="text" name="name" required>
+        </div>
+        <div>
+            <label>Email</label>
+            <input type="email" name="email" required>
+        </div>
+        <div>
+            <label>Phone</label>
+            <input type="text" name="phone" required>
+        </div>
+        <div>
+            <label>Qualification</label>
+            <input type="text" name="qualification" required>
+        </div>
+        <div>
+            <label>Applied Role</label>
+            <input type="text" name="applied_role" required>
+        </div>
+        <div>
+            <label>Resume Upload</label>
+            <input type="file" name="resume" accept=".pdf,.doc,.docx">
+        </div>
+        <div>
+            <label>Screening Status</label>
+            <select name="status">
+                <option>Pending</option>
+                <option>Shortlisted</option>
+                <option>Rejected</option>
+                <option>Selected</option>
+                <option>On Hold</option>
+            </select>
+        </div>
+        <div>
+            <label>Offer Status</label>
+            <select name="offer_status">
+                <option>Not Offered</option>
+                <option>Offered</option>
+                <option>Offer Accepted</option>
+                <option>Offer Rejected</option>
+                <option>Joined</option>
+            </select>
+        </div>
+    </div>
+
+    <label>Skills</label>
+    <textarea name="skills" rows="3" placeholder="Python, Java, SQL, Communication" required></textarea>
+
+    <label>HR Notes</label>
+    <textarea name="notes" rows="3" placeholder="Screening remarks, follow-up notes, strengths"></textarea>
+
+    <button type="submit">Save Candidate</button>
+</form>
+{% endblock %}

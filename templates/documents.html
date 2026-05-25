@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <p>Employee onboarding records</p>
+    <h2>Document Verification</h2>
+</section>
+
+<form class="form-panel" method="POST">
+    <div class="form-heading">
+        <h3>Onboarding Checklist</h3>
+        <p>Track mandatory employee records before joining formalities are closed.</p>
+    </div>
+
+    <label>Employee Name</label>
+    <input type="text" name="employee_name" required>
+
+    <label>Employee ID</label>
+    <input type="text" name="employee_id" required>
+
+    <label>Department</label>
+    <input type="text" name="department" required>
+
+    <label>Joining Date</label>
+    <input type="date" name="joining_date" required>
+
+    <div class="grid-two">
+        <div>
+            <label>Aadhaar Submitted</label>
+            <select name="aadhaar_submitted">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        </div>
+        <div>
+            <label>PAN Submitted</label>
+            <select name="pan_submitted">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        </div>
+        <div>
+            <label>Resume Submitted</label>
+            <select name="resume_submitted">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        </div>
+        <div>
+            <label>Certificates Submitted</label>
+            <select name="certificates_submitted">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="submit">Save Documents</button>
+</form>
+
+<section class="table-panel">
+    <div class="section-title">
+        <h3>Employee Document Records</h3>
+        <span>{{ documents|length }} onboarding records</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Employee ID</th>
+                <th>Department</th>
+                <th>Joining Date</th>
+                <th>Aadhaar</th>
+                <th>PAN</th>
+                <th>Resume</th>
+                <th>Certificates</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for document in documents %}
+            <tr>
+                <td>{{ document.employee_name }}</td>
+                <td>{{ document.employee_id }}</td>
+                <td>{{ document.department }}</td>
+                <td>{{ document.joining_date }}</td>
+                <td>{{ document.aadhaar_submitted }}</td>
+                <td>{{ document.pan_submitted }}</td>
+                <td>{{ document.resume_submitted }}</td>
+                <td>{{ document.certificates_submitted }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="empty">No document records added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

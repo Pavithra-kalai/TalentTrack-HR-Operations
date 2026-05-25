@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <p>Interview coordination desk</p>
+    <h2>Schedule and Track Interviews</h2>
+</section>
+
+<form class="form-panel" method="POST">
+    <div class="form-heading">
+        <h3>Interview Details</h3>
+        <p>Plan interview rounds and capture technical, communication, and HR feedback.</p>
+    </div>
+
+    <div class="grid-two">
+        <div>
+            <label>Candidate</label>
+            <select name="candidate_id" required>
+                {% for candidate in candidates %}
+                <option value="{{ candidate.id }}">{{ candidate.name }} - {{ candidate.applied_role }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Interview Date</label>
+            <input type="date" name="interview_date" required>
+        </div>
+        <div>
+            <label>Interview Time</label>
+            <input type="time" name="interview_time" required>
+        </div>
+        <div>
+            <label>Mode</label>
+            <select name="mode">
+                <option>Online</option>
+                <option>Offline</option>
+                <option>Phone</option>
+            </select>
+        </div>
+        <div>
+            <label>Interviewer</label>
+            <input type="text" name="interviewer" required>
+        </div>
+        <div>
+            <label>Result</label>
+            <select name="result">
+                <option>Scheduled</option>
+                <option>Selected</option>
+                <option>Rejected</option>
+                <option>On Hold</option>
+            </select>
+        </div>
+        <div>
+            <label>Technical Score</label>
+            <input type="number" name="technical_score" min="0" max="10" value="0">
+        </div>
+        <div>
+            <label>Communication Score</label>
+            <input type="number" name="communication_score" min="0" max="10" value="0">
+        </div>
+    </div>
+
+    <label>Interview Feedback</label>
+    <textarea name="feedback" rows="3" placeholder="Technical strengths, communication remarks, hiring recommendation"></textarea>
+
+    <button type="submit">Schedule Interview</button>
+</form>
+
+<section class="table-panel">
+    <div class="section-title">
+        <h3>Interview Records</h3>
+        <span>{{ interviews|length }} interview records</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Candidate</th>
+                <th>Schedule</th>
+                <th>Interviewer</th>
+                <th>Scores</th>
+                <th>Feedback</th>
+                <th>Result</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for interview in interviews %}
+            <tr>
+                <td>{{ interview.candidate_name }}</td>
+                <td>{{ interview.interview_date }}<br><span class="muted">{{ interview.interview_time }} / {{ interview.mode }}</span></td>
+                <td>{{ interview.interviewer }}</td>
+                <td>
+                    Technical: {{ interview.technical_score }}/10<br>
+                    Communication: {{ interview.communication_score }}/10
+                </td>
+                <td>{{ interview.feedback or "No feedback yet" }}</td>
+                <td><span class="badge">{{ interview.result }}</span></td>
+                <td>
+                    <form class="stack-form" method="POST" action="{{ url_for('update_interview_result', interview_id=interview.id) }}">
+                        <select name="result">
+                            {% for result in ["Scheduled", "Selected", "Rejected", "On Hold"] %}
+                            <option {% if interview.result == result %}selected{% endif %}>{{ result }}</option>
+                            {% endfor %}
+                        </select>
+                        <input type="number" name="technical_score" min="0" max="10" value="{{ interview.technical_score }}">
+                        <input type="number" name="communication_score" min="0" max="10" value="{{ interview.communication_score }}">
+                        <textarea name="feedback" rows="2">{{ interview.feedback or "" }}</textarea>
+                        <button type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="empty">No interviews scheduled yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

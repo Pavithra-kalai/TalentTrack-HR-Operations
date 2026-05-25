@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TalentTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <form class="login-card" method="POST">
+        <span class="brand-mark">TT</span>
+        <h1>TalentTrack HR</h1>
+        <p>Sign in to manage recruitment operations.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div class="flash compact">
+                {% for message in messages %}
+                <span>{{ message }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+
+        <label>Username</label>
+        <input type="text" name="username" value="admin" required>
+
+        <label>Password</label>
+        <input type="password" name="password" value="admin123" required>
+
+        <button type="submit">Login</button>
+        <small>Demo login: admin / admin123</small>
+    </form>
+</body>
+</html>
